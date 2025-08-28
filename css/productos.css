@@ -1,0 +1,188 @@
+/* Products Section */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.product {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: white;
+    border-radius: 15px;
+    overflow: visible;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.product::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    border: 1px solid rgba(147, 112, 219, 0.2);
+    border-radius: 20px;
+    z-index: -1;
+    transition: all 0.3s ease;
+}
+
+.product:hover::before {
+    border-color: var(--accent);
+    transform: scale(1.05);
+}
+
+.product:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.product-image-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px; /* Altura mínima */
+    height: auto; /* Altura flexible */
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px 15px 0 0;
+    background: white;
+}
+
+.product-image {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    z-index: 1;
+}
+
+.product-image.active {
+    opacity: 1;
+    z-index: 2;
+}
+
+.product-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--secondary);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: 600;
+    z-index: 10;
+    font-family: var(--font-special);
+    font-size: 0.95rem !important;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.product-image-nav {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 5;
+}
+
+.product-image-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.product-image-dot.active {
+    background: white;
+    transform: scale(1.2);
+}
+
+.product-info {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 15px;
+    justify-content: space-between;
+}
+
+.product-info h3 {
+    font-size: 1rem;
+    color: var(--dark);
+    font-family: var(--font-heading);
+    text-align: center;
+    margin-bottom: 10px;
+    padding: 0 5px;
+    min-height: 40px; /* Altura mínima */
+    height: auto; /* Altura flexible */
+    overflow: visible; /* Mostrar todo el texto */
+    white-space: normal; /* Texto en múltiples líneas */
+    display: block;
+}
+
+.product-info p {
+    color: var(--text-light);
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+    min-height: 60px; /* Altura mínima */
+    height: auto; /* Altura flexible */
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10px;
+    overflow: visible; /* Mostrar todo el texto */
+    white-space: normal; /* Texto en múltiples líneas */
+}
+
+.product-price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+}
+
+.price {
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 1.2rem;
+    font-family: var(--font-heading);
+}
+
+.add-to-cart {
+    background: var(--secondary);
+    color: white;
+    border: none;
+    height: 40px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 8px rgba(255, 182, 193, 0.3);
+    padding: 0 15px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.9rem;
+    gap: 8px;
+}
+
+.add-to-cart:hover {
+    background: #ff9aa2;
+    transform: rotate(10deg);
+}
+.add-text {
+    display: inline-block;
+    font-size: 1.2rem;
+}
